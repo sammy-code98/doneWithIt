@@ -2,11 +2,12 @@ import { ReactNode } from 'react'
 import { Platform, StyleSheet, Text } from 'react-native'
 
 interface AppTextProps {
-  children:ReactNode
+  children: ReactNode,
+  style?: any
 }
-export default function AppText({children}:AppTextProps) {
+export default function AppText({ children, style }: AppTextProps) {
   return (
-    <Text style={styles.text}>{children}</Text>
+    <Text style={[styles.text, style]}>{children}</Text>
   )
 }
 

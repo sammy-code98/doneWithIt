@@ -11,7 +11,7 @@ export default function WelcomeScreen() {
         <Image style={styles.logo} source={require("../../assets/images/logo-red.png")} />
         <Text style={styles.tagline}>Sell What You Don&apos;t Need</Text>
       </View>
-      <View>
+      <View style={styles.buttonsContainer}>
         <AppButton title='Login' onPress={() => console.log("loggin")} />
         <AppButton title='Create Account' color='secondary' onPress={() => console.log("create account")} />
       </View>
