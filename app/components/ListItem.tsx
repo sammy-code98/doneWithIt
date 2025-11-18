@@ -1,16 +1,18 @@
 import React from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, TouchableHighlight, View } from 'react-native';
 import colors from '../config/colors';
 import AppText from './AppText';
 
 interface ListItemProps {
   image: string | any;
   title: string;
-  subTitle: string
-
+  subTitle: string,
+  onPress: () => void
 }
-export default function ListItem({ image, title, subTitle }: ListItemProps) {
+
+export default function ListItem({ image, title, subTitle, onPress }: ListItemProps) {
   return (
+    <TouchableHighlight underlayColor={colors.light} onPress={onPress}>
     <View style={styles.container}>
       <Image style={styles.image} source={image} />
 
@@ -19,6 +21,8 @@ export default function ListItem({ image, title, subTitle }: ListItemProps) {
         <AppText>{subTitle}</AppText>
       </View>
     </View>
+    </TouchableHighlight>
+
   )
 }
 
@@ -26,7 +30,8 @@ export default function ListItem({ image, title, subTitle }: ListItemProps) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    alignItems: "center"
+    alignItems: "center",
+    padding: 15
   },
   image: {
     width: 50,
