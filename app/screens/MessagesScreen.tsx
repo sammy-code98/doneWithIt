@@ -1,6 +1,7 @@
 import React from 'react'
 import { FlatList } from 'react-native'
 import ListItem from '../components/ListItem'
+import ListItemDeleteAction from '../components/ListItemDeleteAction'
 import ListItemSeperator from '../components/ListItemSeperator'
 import Screen from "../components/Screen"
 
@@ -35,6 +36,8 @@ export default function MessagesScreen() {
           title={item.title} 
           subTitle={item.description}
           onPress={() => console.log(item)}
+          renderRightActions={ListItemDeleteAction}
+
           />}
         ItemSeparatorComponent={ListItemSeperator}
       />
