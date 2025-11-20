@@ -3,7 +3,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 interface IconProps {
-  name: "symbol" | "function" | "sort" | undefined;
+  name: "symbol" | "function" | "sort" | undefined | any;
   size?: number;
   backgroundColor:string;
   iconColor?: string;

@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
-import { FlatList } from 'react-native'
-import ListItem from '../components/ListItem'
-import ListItemDeleteAction from '../components/ListItemDeleteAction'
-import ListItemSeperator from '../components/ListItemSeperator'
-import Screen from "../components/Screen"
+import React, { useState } from 'react';
+import { FlatList } from 'react-native';
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import ListItem from '../components/ListItem';
+import ListItemDeleteAction from '../components/ListItemDeleteAction';
+import ListItemSeperator from '../components/ListItemSeperator';
+import Screen from "../components/Screen";
 
 interface initialMessagesI {
   id: number,
@@ -33,6 +34,7 @@ const initialMessages: initialMessagesI[] = [
 ]
 export default function MessagesScreen() {
   const [messages, setMessages] = useState<initialMessagesI[]>(initialMessages)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [refreshing, setRefreshing] = useState<boolean>(false)
 
   const handleDelete = (message: initialMessagesI) => {
@@ -41,6 +43,8 @@ export default function MessagesScreen() {
   }
 
   return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+
     <Screen>
       <FlatList data={messages}
         keyExtractor={msg => msg.id.toString()}
@@ -66,5 +70,7 @@ export default function MessagesScreen() {
         }}
       />
     </Screen>
+    </GestureHandlerRootView>
+
   )
 }

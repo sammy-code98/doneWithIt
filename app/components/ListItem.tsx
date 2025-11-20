@@ -1,6 +1,5 @@
 import React from 'react';
 import { Image, StyleSheet, TouchableHighlight, View } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import colors from '../config/colors';
 import AppText from './AppText';
@@ -16,7 +15,6 @@ interface ListItemProps {
 
 export default function ListItem({ image, ImageComponent, title, subTitle, onPress, renderRightActions }: ListItemProps) {
   return (
-    <GestureHandlerRootView>
       <Swipeable renderRightActions={renderRightActions}>
         <TouchableHighlight underlayColor={colors.light} onPress={onPress}>
           <View style={styles.container}>
@@ -28,9 +26,7 @@ export default function ListItem({ image, ImageComponent, title, subTitle, onPre
             </View>
           </View>
         </TouchableHighlight>
-      </Swipeable>
-    </GestureHandlerRootView>
-
+    </Swipeable>
   )
 }
 
@@ -40,6 +36,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     padding: 15,
+    backgroundColor: colors.white
   },
   image: {
     width: 50,
