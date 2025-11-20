@@ -4,9 +4,9 @@ import { View } from 'react-native';
 
 interface IconProps {
   name: "symbol" | "function" | "sort" | undefined;
-  size: number;
+  size?: number;
   backgroundColor:string;
-  iconColor:string;
+  iconColor?: string;
 }
 
 export default function Icon({name,size=40,backgroundColor="#000", iconColor="#fff"}: IconProps) {

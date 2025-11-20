@@ -1,4 +1,4 @@
-import MessagesScreen from "./screens/MessagesScreen";
+import AccountScreen from "./screens/AccountScreen";
 
 export default function Index() {
   return (
@@ -6,6 +6,8 @@ export default function Index() {
     // <ViewImageScreen />
     // <Card title={"hello"} subText={"dammin grane"} image={require("../assets/images/jacket.jpg")} />
     // <ListingDetailsScreen />
-    <MessagesScreen />
+
+    // <MessagesScreen />
+    <AccountScreen />
   );
 }

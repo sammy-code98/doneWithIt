@@ -6,10 +6,10 @@ import colors from '../config/colors';
 import AppText from './AppText';
 
 interface ListItemProps {
-  image: string | any;
+  image?: string | any;
   title: string;
-  subTitle: string,
-  onPress: () => void
+  subTitle?: string,
+  onPress?: () => void
   renderRightActions?: (progress: any, dragX: any) => React.ReactNode;
   ImageComponent?: React.ReactNode
 }
