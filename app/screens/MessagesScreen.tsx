@@ -44,7 +44,6 @@ export default function MessagesScreen() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-
     <Screen>
       <FlatList data={messages}
         keyExtractor={msg => msg.id.toString()}

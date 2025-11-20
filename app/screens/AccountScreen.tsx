@@ -44,7 +44,6 @@ export default function AccountScreen() {
         <ListItem title="Log Out" ImageComponent={<Icon name={"logout"} backgroundColor={colors.logout} />} />
     </Screen>
     </GestureHandlerRootView>
-
   )
 }
 
