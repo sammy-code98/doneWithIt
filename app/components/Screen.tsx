@@ -17,6 +17,7 @@ export default function Screen({ children }: ScreenProps) {
 
 const styles = StyleSheet.create({
   screen: {
-    paddingTop: Constants.statusBarHeight
+    paddingTop: Constants.statusBarHeight,
+    flex: 1,
   }
 })

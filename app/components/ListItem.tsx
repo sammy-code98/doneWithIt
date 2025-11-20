@@ -11,22 +11,23 @@ interface ListItemProps {
   subTitle: string,
   onPress: () => void
   renderRightActions?: (progress: any, dragX: any) => React.ReactNode;
+  ImageComponent?: React.ReactNode
 }
 
-export default function ListItem({ image, title, subTitle, onPress, renderRightActions }: ListItemProps) {
+export default function ListItem({ image, ImageComponent, title, subTitle, onPress, renderRightActions }: ListItemProps) {
   return (
     <GestureHandlerRootView>
       <Swipeable renderRightActions={renderRightActions}>
-    <TouchableHighlight underlayColor={colors.light} onPress={onPress}>
-    <View style={styles.container}>
-      <Image style={styles.image} source={image} />
-
-      <View>
-        <AppText style={styles.title}>{title}</AppText>
-        <AppText>{subTitle}</AppText>
-      </View>
-    </View>
-    </TouchableHighlight>
+        <TouchableHighlight underlayColor={colors.light} onPress={onPress}>
+          <View style={styles.container}>
+            {ImageComponent}
+            {image && <Image style={styles.image} source={image} />}
+            <View style={styles.detailContainer}>
+              <AppText style={styles.title}>{title}</AppText>
+              {subTitle && <AppText style={styles.subTitle}>{subTitle}</AppText>}
+            </View>
+          </View>
+        </TouchableHighlight>
       </Swipeable>
     </GestureHandlerRootView>
 
@@ -38,13 +39,16 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    padding: 15
+    padding: 15,
   },
   image: {
     width: 50,
     height: 50,
     borderRadius: 25,
-    marginRight: 10
+  },
+  detailContainer: {
+    marginLeft: 10,
+    justifyContent: "center"
   },
   title: {
     fontWeight: "bold",

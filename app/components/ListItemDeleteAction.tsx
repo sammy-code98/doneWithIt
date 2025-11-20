@@ -10,9 +10,8 @@ export default function ListItemDeleteAction({onPress}:ListItemDeleteActionProp)
   return (
     <TouchableWithoutFeedback onPress={onPress}>
       <View style={styles.container}>
-        <MaterialCommunityIcons name='trash-can' size={25} color={colors.white} />
+        <MaterialCommunityIcons name='trash-can' size={35} color={colors.white} />
       </View>
-
     </TouchableWithoutFeedback>
   )
 }
@@ -21,6 +20,10 @@ export default function ListItemDeleteAction({onPress}:ListItemDeleteActionProp)
 const styles = StyleSheet.create({
   container: {
     backgroundColor: colors.danger,
-    width: 70
+    width: 70,
+    justifyContent: "center",
+    alignItems: "center",
+    borderBottomLeftRadius: 12,
+    borderTopLeftRadius: 12
   }
 })

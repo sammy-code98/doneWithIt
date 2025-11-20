@@ -1,12 +1,17 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FlatList } from 'react-native'
 import ListItem from '../components/ListItem'
 import ListItemDeleteAction from '../components/ListItemDeleteAction'
 import ListItemSeperator from '../components/ListItemSeperator'
 import Screen from "../components/Screen"
 
-
-const messages = [
+interface initialMessagesI {
+  id: number,
+  title: string;
+  description: string;
+  image: string
+}
+const initialMessages: initialMessagesI[] = [
   {
     id: 1,
     title: "T1",
@@ -27,6 +32,14 @@ const messages = [
   }
 ]
 export default function MessagesScreen() {
+  const [messages, setMessages] = useState<initialMessagesI[]>(initialMessages)
+  const [refreshing, setRefreshing] = useState<boolean>(false)
+
+  const handleDelete = (message: initialMessagesI) => {
+    const newMessages = messages.filter(m => m.id !== message.id)
+    setMessages(newMessages)
+  }
+
   return (
     <Screen>
       <FlatList data={messages}
@@ -36,10 +49,21 @@ export default function MessagesScreen() {
           title={item.title} 
           subTitle={item.description}
           onPress={() => console.log(item)}
-          renderRightActions={ListItemDeleteAction}
+          renderRightActions={() => <ListItemDeleteAction onPress={() => handleDelete(item)} />}
 
           />}
         ItemSeparatorComponent={ListItemSeperator}
+        refreshing={refreshing}
+        onRefresh={() => {
+          setMessages([
+            {
+              id: 3,
+              title: "T3",
+              description: "D3",
+              image: require("../../assets/images/logo-red.png")
+            }
+          ])
+        }}
       />
     </Screen>
   )
