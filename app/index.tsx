@@ -1,4 +1,4 @@
-import AccountScreen from "./screens/AccountScreen";
+import ListingsScreen from "./screens/ListingsScreen";
 
 export default function Index() {
   return (
@@ -8,6 +8,7 @@ export default function Index() {
     // <ListingDetailsScreen />
 
     // <MessagesScreen />
-    <AccountScreen />
+    // <AccountScreen />
+    <ListingsScreen />
   );
 }

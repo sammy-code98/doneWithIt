@@ -1,6 +1,6 @@
 import Constants from 'expo-constants'
 import React, { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 interface ScreenProps {
@@ -10,9 +10,7 @@ interface ScreenProps {
 export default function Screen({ children, style }: ScreenProps) {
   return (
     <SafeAreaView style={[styles.screen, style]}>
-      <View style={style}>
       {children}
-      </View>
     </SafeAreaView>
   )
 }
